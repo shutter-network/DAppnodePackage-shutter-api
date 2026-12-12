@@ -9,6 +9,15 @@ services:
       - db_dump:/var/lib/postgresql/dump
     healthcheck:
       test: pg_isready -U postgres
+  db-dump:
+    build:
+      context: db
+    restart: unless-stopped
+    entrypoint: db-dump.sh
+    environment:
+      DB_DUMP_INTERVAL: 3600
+    volumes:
+      - db_dump:/var/lib/postgresql/dump
   shutter:
     build:
       context: shutter

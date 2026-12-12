@@ -27,7 +27,7 @@
     },
     {
       "name": "db-data",
-      "path": "/var/lib/postgresql/data",
+      "path": "/var/lib/postgresql/dump/backup",
       "service": "db"
     },
     {

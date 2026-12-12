@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     volumes:
       - db_data:/var/lib/postgresql/data
+      - db_dump:/var/lib/postgresql/dump
     healthcheck:
       test: pg_isready -U postgres
   shutter:
@@ -43,6 +44,7 @@ services:
       - metrics-config:/config
 volumes:
   db_data: {}
+  db_dump: {}
   chain: {}
   keyper-config: {}
   metrics-config: {}

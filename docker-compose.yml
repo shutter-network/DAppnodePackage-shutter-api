@@ -6,8 +6,18 @@ services:
     restart: unless-stopped
     volumes:
       - db_data:/var/lib/postgresql/data
+      - db_dump:/var/lib/postgresql/dump
     healthcheck:
       test: pg_isready -U postgres
+  db-dump:
+    build:
+      context: db
+    restart: unless-stopped
+    entrypoint: db-dump.sh
+    environment:
+      DB_DUMP_INTERVAL: 3600
+    volumes:
+      - db_dump:/var/lib/postgresql/dump
   shutter:
     build:
       context: shutter
@@ -43,6 +53,7 @@ services:
       - metrics-config:/config
 volumes:
   db_data: {}
+  db_dump: {}
   chain: {}
   keyper-config: {}
   metrics-config: {}
